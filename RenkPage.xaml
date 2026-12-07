@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ödev2.RenkPage"
+             Title="Renk Seçici"
+             BackgroundColor="{StaticResource SayfaArkaPlan}">
+
+    <ScrollView BackgroundColor="Transparent">
+        <VerticalStackLayout Padding="20,24" Spacing="18" HorizontalOptions="Center" MaximumWidthRequest="620">
+            <Border Style="{StaticResource BilgiKarti}">
+                <VerticalStackLayout Spacing="18">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Renk Seçici" Style="{StaticResource SayfaBasligi}" />
+                        <Label Text="RGB kanallarını ayarlayın, rengi anında önizleyin." Style="{StaticResource AciklamaMetni}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="78,*,48" ColumnSpacing="10" RowDefinitions="Auto,Auto,Auto" RowSpacing="18">
+                        <Label Text="Kırmızı" Grid.Row="0" Style="{StaticResource AlanBasligi}" VerticalTextAlignment="Center" />
+                        <Slider x:Name="KirmiziSlider" Grid.Row="0" Grid.Column="1" Minimum="0" Maximum="255" MinimumTrackColor="#DC2626" MaximumTrackColor="#FECACA" ThumbColor="#DC2626" ValueChanged="RenkDegisti" />
+                        <Label x:Name="KirmiziLabel" Grid.Row="0" Grid.Column="2" Text="40" Style="{StaticResource AlanDegeri}" HorizontalTextAlignment="End" VerticalTextAlignment="Center" />
+
+                        <Label Text="Yeşil" Grid.Row="1" Style="{StaticResource AlanBasligi}" VerticalTextAlignment="Center" />
+                        <Slider x:Name="YesilSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" MinimumTrackColor="#16A34A" MaximumTrackColor="#BBF7D0" ThumbColor="#16A34A" ValueChanged="RenkDegisti" />
+                        <Label x:Name="YesilLabel" Grid.Row="1" Grid.Column="2" Text="58" Style="{StaticResource AlanDegeri}" HorizontalTextAlignment="End" VerticalTextAlignment="Center" />
+
+                        <Label Text="Mavi" Grid.Row="2" Style="{StaticResource AlanBasligi}" VerticalTextAlignment="Center" />
+                        <Slider x:Name="MaviSlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="255" MinimumTrackColor="#2563EB" MaximumTrackColor="#BFDBFE" ThumbColor="#2563EB" ValueChanged="RenkDegisti" />
+                        <Label x:Name="MaviLabel" Grid.Row="2" Grid.Column="2" Text="138" Style="{StaticResource AlanDegeri}" HorizontalTextAlignment="End" VerticalTextAlignment="Center" />
+                    </Grid>
+
+                    <Border Padding="14" Stroke="#DBEAFE" StrokeShape="RoundRectangle 14" BackgroundColor="#EFF6FF">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="Renk kodu" FontAttributes="Bold" TextColor="{StaticResource AnaMetin}" VerticalTextAlignment="Center" />
+                            <Label x:Name="RenkKoduLabel" Grid.Column="1" Text="#283A8A" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AnaRenk}" />
+                        </Grid>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="Kopyala" Clicked="Kopyala_Clicked" />
+                        <Button Grid.Column="1" Text="Rastgele Renk" Clicked="RastgeleRenk_Clicked" BackgroundColor="{StaticResource IkincilRenk}" />
+                    </Grid>
+                    <Label Text="Arka plan önizlemesi" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AnaMetin}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

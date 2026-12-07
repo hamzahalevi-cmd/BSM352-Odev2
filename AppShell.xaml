@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Ödev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Ödev2"
+    Title="BSM352 Ödev 2"
+    Shell.FlyoutBehavior="Flyout">
+
+    <FlyoutItem Title="Ana Sayfa" Route="ana-sayfa">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kredi Hesaplama" Route="kredi-hesaplama">
+        <ShellContent ContentTemplate="{DataTemplate local:KrediPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Vücut Kitle İndeksi" Route="vki-hesaplama">
+        <ShellContent ContentTemplate="{DataTemplate local:VkiPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Renk Seçici" Route="renk-secici">
+        <ShellContent ContentTemplate="{DataTemplate local:RenkPage}" />
+    </FlyoutItem>
+</Shell>

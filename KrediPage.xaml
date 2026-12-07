@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ödev2.KrediPage"
+             Title="Kredi Hesaplama"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SayfaArkaPlan}, Dark={StaticResource KoyuArkaPlan}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24" Spacing="18" HorizontalOptions="Center" MaximumWidthRequest="620">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Kredi Hesaplama" Style="{StaticResource SayfaBasligi}" />
+                <Label Text="Kredi bilgilerini girerek yaklaşık taksit planını görüntüleyin." Style="{StaticResource AciklamaMetni}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource BilgiKarti}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Kredi Bilgileri" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Kredi türü" Style="{StaticResource AlanBasligi}" />
+                        <Picker x:Name="KrediTuruPicker" Title="Kredi türü seçin" TextColor="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Kredi tutarı (TL)" Style="{StaticResource AlanBasligi}" />
+                            <Entry x:Name="KrediTutariEntry" Placeholder="Örn. 250000" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Yıllık faiz (%)" Style="{StaticResource AlanBasligi}" />
+                            <Entry x:Name="YillikFaizEntry" Placeholder="Örn. 24" Keyboard="Numeric" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Vade" Style="{StaticResource AlanBasligi}" />
+                            <Label x:Name="VadeLabel" Grid.Column="1" Text="12 ay" FontAttributes="Bold" TextColor="{StaticResource IkincilRenk}" />
+                        </Grid>
+                        <Slider x:Name="VadeSlider" Minimum="1" Maximum="120" Value="12" ValueChanged="VadeSlider_ValueChanged" />
+                        <Grid ColumnDefinitions="*,*">
+                            <Label Text="1 ay" Style="{StaticResource KucukMetin}" />
+                            <Label Grid.Column="1" Text="120 ay" Style="{StaticResource KucukMetin}" HorizontalTextAlignment="End" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <Button Text="Hesapla" Clicked="Hesapla_Clicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Hesaplama Sonuçları" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+
+            <Border Style="{StaticResource SonucKarti}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="Aylık Taksit" Style="{StaticResource SonucBasligi}" />
+                    <Label x:Name="AylikTaksitLabel" Grid.Column="1" Text="—" Style="{StaticResource SonucDegeri}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SonucKarti}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="Toplam Ödeme" Style="{StaticResource SonucBasligi}" />
+                    <Label x:Name="ToplamOdemeLabel" Grid.Column="1" Text="—" Style="{StaticResource SonucDegeri}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SonucKarti}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="Toplam Faiz" Style="{StaticResource SonucBasligi}" />
+                    <Label x:Name="ToplamFaizLabel" Grid.Column="1" Text="—" Style="{StaticResource SonucDegeri}" />
+                </Grid>
+            </Border>
+            <Label Text="Hesaplama, girilen yıllık nominal faiz oranını aylık orana dönüştürür. Sonuçlar bilgilendirme amaçlıdır." Style="{StaticResource KucukMetin}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

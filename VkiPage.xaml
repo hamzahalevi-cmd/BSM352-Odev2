@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ödev2.VkiPage"
+             Title="Vücut Kitle İndeksi"
+             BackgroundColor="{AppThemeBinding Light={StaticResource SayfaArkaPlan}, Dark={StaticResource KoyuArkaPlan}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24" Spacing="18" HorizontalOptions="Center" MaximumWidthRequest="620">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Vücut Kitle İndeksi" Style="{StaticResource SayfaBasligi}" />
+                <Label Text="Değerleri kaydırarak sonucu anlık hesaplayın." Style="{StaticResource AciklamaMetni}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource BilgiKarti}">
+                <VerticalStackLayout Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Text="Kilo" Style="{StaticResource AlanBasligi}" />
+                        <Label x:Name="KiloLabel" Grid.Column="1" Text="70 kg" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource IkincilRenk}" />
+                    </Grid>
+                    <Slider x:Name="KiloSlider" Minimum="30" Maximum="180" Value="70" ValueChanged="Degerler_ValueChanged" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="30 kg" Style="{StaticResource KucukMetin}" />
+                        <Label Grid.Column="1" Text="180 kg" Style="{StaticResource KucukMetin}" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Label Text="Boy" Style="{StaticResource AlanBasligi}" />
+                        <Label x:Name="BoyLabel" Grid.Column="1" Text="170 cm" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource IkincilRenk}" />
+                    </Grid>
+                    <Slider x:Name="BoySlider" Minimum="100" Maximum="220" Value="170" ValueChanged="Degerler_ValueChanged" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="100 cm" Style="{StaticResource KucukMetin}" />
+                        <Label Grid.Column="1" Text="220 cm" Style="{StaticResource KucukMetin}" HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource SonucKarti}" Padding="22">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Hesaplanan VKİ" FontSize="16" TextColor="{StaticResource IkincilRenk}" HorizontalTextAlignment="Center" />
+                    <Label x:Name="VkiSonucLabel" Text="24,22" FontSize="48" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource AnaRenk}, Dark={StaticResource PrimaryDark}}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Bu sayfa eğitim amaçlı matematiksel bir hesaplama aracıdır." Style="{StaticResource KucukMetin}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

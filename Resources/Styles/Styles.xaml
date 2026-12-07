@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SayfaArkaPlan}, Dark={StaticResource KoyuArkaPlan}}" />
+    </Style>
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+    </Style>
+    <Style TargetType="Border">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource KenarRengi}, Dark={StaticResource KoyuKenarRengi}}" />
+        <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="TextColor" Value="{StaticResource Beyaz}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource AnaRenk}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource IkincilMetin}, Dark={StaticResource Gray400}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource EntryArkaPlan}, Dark={StaticResource KoyuEntryArkaPlan}}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+        <Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource IkincilMetin}, Dark={StaticResource Gray400}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource EntryArkaPlan}, Dark={StaticResource KoyuEntryArkaPlan}}" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+    </Style>
+    <Style TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{StaticResource IkincilRenk}" />
+        <Setter Property="MaximumTrackColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+        <Setter Property="ThumbColor" Value="{StaticResource IkincilRenk}" />
+    </Style>
+    <Style x:Key="SayfaBasligi" TargetType="Label">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaRenk}, Dark={StaticResource Beyaz}}" />
+    </Style>
+    <Style x:Key="AciklamaMetni" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource IkincilMetin}, Dark={StaticResource Gray300}}" />
+    </Style>
+    <Style x:Key="AlanBasligi" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+    </Style>
+    <Style x:Key="AlanDegeri" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+    </Style>
+    <Style x:Key="KucukMetin" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource IkincilMetin}, Dark={StaticResource Gray300}}" />
+    </Style>
+    <Style x:Key="BilgiKarti" TargetType="Border">
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource KenarRengi}, Dark={StaticResource KoyuKenarRengi}}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource KartRengi}, Dark={StaticResource KoyuKartRengi}}" />
+    </Style>
+    <Style x:Key="SonucKarti" TargetType="Border" BasedOn="{StaticResource BilgiKarti}">
+        <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style x:Key="SonucBasligi" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="SonucDegeri" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource AnaRenk}, Dark={StaticResource PrimaryDark}}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+    </Style>
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource KartRengi}, Dark={StaticResource KoyuKartRengi}}" />
+        <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+        <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource AnaMetin}, Dark={StaticResource Beyaz}}" />
+        <Setter Property="Shell.DisabledColor" Value="{StaticResource Gray400}" />
+        <Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource IkincilMetin}, Dark={StaticResource Gray300}}" />
+        <Setter Property="Shell.NavBarHasShadow" Value="False" />
+        <Setter Property="Shell.FlyoutBackgroundColor" Value="{AppThemeBinding Light={StaticResource KartRengi}, Dark={StaticResource KoyuKartRengi}}" />
+    </Style>
+</ResourceDictionary>

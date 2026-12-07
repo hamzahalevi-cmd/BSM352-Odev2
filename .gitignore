@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# Local credentials and signing files
+.env
+.env.*
+secrets.json
+secrets.*.json
+*.pfx
+*.p12
+*.snk
+*.keystore
+
+# OS-generated files
+.DS_Store
